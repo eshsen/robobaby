@@ -12,7 +12,7 @@ drive_node:
     control_rate: 10.0
     # Короче 0.3 с: на реальном роботе пауза /cmd_vel больше 0.3 с даёт Hold.
     input_timeout: 0.25
-    linear_speed_topic: /delta/linear_speed
+    linear_speed_topic: /speed_block/linear_speed
     angular_error_topic: /delta/angular_error
     cmd_vel_topic: /cmd_vel
     frame_id: base_link
