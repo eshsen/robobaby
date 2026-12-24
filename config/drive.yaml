@@ -1,0 +1,25 @@
+# Параметры узла drive_node. Меняйте этот файл и перезапускайте launch
+# либо задавайте числа на живом роботе: ros2 param set /drive_node <имя> <значение>.
+#
+# max_linear_speed и max_angular_speed — консервативные заглушки.
+# На страницах курса, в руководстве robocar и в репозитории eshsen/ros2
+# предельные линейная и угловая скорости декабрьского стека TwistStamped
+# не указаны. 0.10 м/с совпадает только с пробной командой руководства
+# (linear.x: 0.1), а не с заявленным максимумом. Поднимите пределы после
+# медленного проезда.
+drive_node:
+  ros__parameters:
+    max_linear_speed: 0.10
+    max_angular_speed: 0.30
+    # 0.0 отключает ограничение угловой ошибки. Поставьте > 0, чтобы включить.
+    max_angular_error: 0.0
+    kp: 1.0
+    ki: 0.0
+    kd: 0.0
+    control_rate: 10.0
+    # Короче 0.3 с: на реальном роботе пауза /cmd_vel больше 0.3 с даёт Hold.
+    input_timeout: 0.25
+    linear_speed_topic: /delta/linear_speed
+    angular_error_topic: /delta/angular_error
+    cmd_vel_topic: /cmd_vel
+    frame_id: base_link
